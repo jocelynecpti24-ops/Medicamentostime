@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><%- include('../sections/head') %></head>
+<body class="d-flex flex-column min-vh-100">
+<%- include('../sections/menu') %>
+<main class="container flex-grow-1 py-4">
+    <div class="mb-4">
+        <h2 class="fw-bold"><i class="bi bi-search me-2 text-primary"></i>Consultar medicamento</h2>
+        <p class="text-muted">Busca un medicamento por nombre comercial o sustancia activa.</p>
+    </div>
+
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body p-4">
+            <form action="/consultarMedicamento" method="GET" class="row g-2 align-items-end">
+                <div class="col-md-9">
+                    <label class="form-label fw-semibold">Nombre del medicamento</label>
+                    <input type="text" class="form-control" name="busqueda" value="<%= busqueda %>" placeholder="Ej. Tempra, Paracetamol, LOTE-2026-A1" autofocus>
+                </div>
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-primary w-100"><i class="bi bi-search me-1"></i>Buscar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <% if (busqueda !== '') { %>
+        <% if (medicamentos.length === 0) { %>
+        <div class="alert alert-warning d-flex align-items-center" role="alert">
+            <i class="bi bi-exclamation-triangle me-2"></i>
+            No se encontraron medicamentos con "<strong><%= busqueda %></strong>".
+        </div>
+        <% } else { %>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <p class="mb-0 text-muted">Se encontraron <strong><%= medicamentos.length %></strong> resultado(s) para "<strong><%= busqueda %></strong>"</p>
+        </div>
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0 align-middle">
+                        <thead>
+                            <tr>
+                                <th>Nombre comercial</th>
+                                <th>Sustancia activa</th>
+                                <th>Presentación</th>
+                                <th>Concentración</th>
+                                <th>Lote</th>
+                                <th>Caducidad</th>
+                                <th>Cantidad</th>
+                                <th>Controlado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% medicamentos.forEach(function(med) { %>
+                            <tr>
+                                <td class="fw-semibold"><%= med.nombreComercial %></td>
+                                <td><%= med.sustanciaActiva %></td>
+                                <td><%= med.presentacion %></td>
+                                <td><%= med.concentracion %></td>
+                                <td><code><%= med.numeroLote %></code></td>
+                                <td><%= med.fechaCaducidad %></td>
+                                <td><span class="badge bg-secondary"><%= med.cantidadInicial %></span></td>
+                                <td>
+                                    <% if (med.controlado) { %>
+                                    <span class="badge bg-danger"><i class="bi bi-exclamation-triangle me-1"></i>Sí</span>
+                                    <% } else { %>
+                                    <span class="badge bg-success">No</span>
+                                    <% } %>
+                                </td>
+                                <td>
+                                    <a href="/buscarMedicamento/<%= med.idMedicamento %>" class="btn btn-sm btn-outline-primary me-1" title="Editar"><i class="bi bi-pencil"></i></a>
+                                    <a href="/eliminarMedicamento/<%= med.idMedicamento %>" class="btn btn-sm btn-outline-danger" title="Eliminar" onclick="return confirm('¿Eliminar este medicamento?')"><i class="bi bi-trash"></i></a>
+                                </td>
+                            </tr>
+                            <% }); %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <% } %>
+    <% } %>
+</main>
+<%- include('../sections/footer') %>
+</body>
+</html>

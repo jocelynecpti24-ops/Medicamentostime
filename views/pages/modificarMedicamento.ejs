@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><%- include('../sections/head') %></head>
+<body class="d-flex flex-column min-vh-100">
+<%- include('../sections/menu') %>
+<main class="container flex-grow-1 py-4">
+    <div class="mb-4">
+        <h2 class="fw-bold"><i class="bi bi-pencil-square me-2 text-primary"></i>Modificar medicamento</h2>
+        <p class="text-muted">Edita los datos del medicamento seleccionado.</p>
+    </div>
+
+    <form action="/modificarMedicamento" method="POST">
+        <input type="hidden" name="idMedicamento" value="<%= medicamento.idMedicamento %>">
+
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-body p-4">
+                <fieldset class="card-section">
+                    <legend><i class="bi bi-capsule me-1"></i> Datos del medicamento</legend>
+                    <div class="row g-3 mt-1">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Nombre comercial <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" name="nombreComercial" value="<%= medicamento.nombreComercial %>" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Sustancia activa <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" name="sustanciaActiva" value="<%= medicamento.sustanciaActiva %>" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Presentación <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" name="presentacion" value="<%= medicamento.presentacion %>" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Concentración <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" name="concentracion" value="<%= medicamento.concentracion %>" required>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="controlado" id="controlado" <%= medicamento.controlado ? 'checked' : '' %>>
+                                <label class="form-check-label fw-semibold" for="controlado">Medicamento controlado</label>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="card-section mt-3">
+                    <legend><i class="bi bi-box-seam me-1"></i> Lote inicial</legend>
+                    <div class="row g-3 mt-1">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Número de lote <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" name="numeroLote" value="<%= medicamento.numeroLote %>" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Fecha de caducidad <span class="text-danger">*</span></label>
+                            <input type="date" class="form-control" name="fechaCaducidad" value="<%= medicamento.fechaCaducidad %>" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Cantidad inicial (unidades) <span class="text-danger">*</span></label>
+                            <input type="number" class="form-control" name="cantidadInicial" value="<%= medicamento.cantidadInicial %>" min="0" required>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2">
+            <a href="/listarMedicamento" class="btn btn-outline-secondary"><i class="bi bi-x-circle me-1"></i>Cancelar</a>
+            <button type="submit" class="btn btn-primary"><i class="bi bi-save me-1"></i>Guardar cambios</button>
+        </div>
+    </form>
+</main>
+<%- include('../sections/footer') %>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><%- include('../sections/head') %></head>
+<body class="d-flex flex-column min-vh-100">
+<%- include('../sections/menu') %>
+<main class="container flex-grow-1 py-4">
+    <div class="mb-4">
+        <h2 class="fw-bold"><i class="bi bi-trash me-2 text-danger"></i>Eliminar medicamento</h2>
+        <p class="text-muted">Selecciona el medicamento que deseas eliminar.</p>
+    </div>
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0 align-middle">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Nombre comercial</th>
+                            <th>Sustancia activa</th>
+                            <th>Presentación</th>
+                            <th>Lote</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% if (medicamentos.length === 0) { %>
+                        <tr>
+                            <td colspan="6" class="text-center text-muted py-4">
+                                <i class="bi bi-inbox" style="font-size:2rem;"></i>
+                                <p class="mb-0 mt-2">No hay medicamentos registrados.</p>
+                            </td>
+                        </tr>
+                        <% } else { %>
+                        <% medicamentos.forEach(function(med, index) { %>
+                        <tr>
+                            <td class="text-muted small"><%= index + 1 %></td>
+                            <td class="fw-semibold"><%= med.nombreComercial %></td>
+                            <td><%= med.sustanciaActiva %></td>
+                            <td><%= med.presentacion %></td>
+                            <td><code><%= med.numeroLote %></code></td>
+                            <td>
+                                <a href="/eliminarMedicamento/<%= med.idMedicamento %>" class="btn btn-sm btn-danger" onclick="return confirm('¿Eliminar <%= med.nombreComercial %>?')">
+                                    <i class="bi bi-trash me-1"></i>Eliminar
+                                </a>
+                            </td>
+                        </tr>
+                        <% }); %>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</main>
+<%- include('../sections/footer') %>
+</body>
+</html>
